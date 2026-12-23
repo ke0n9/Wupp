@@ -202,6 +202,12 @@ object VoiceTranscriptionManager {
         onComplete: (() -> Unit)? = null
     ) {
         ensureInit(context)
+                if (!android.os.Process.is64Bit()) {
+            _state.update {
+                it.copy(downloadState = TranscriptModelDownloadState.Error("Tidak didukung di perangkat 32-bit"))
+            }
+            return
+        }
         val ctx = context.applicationContext
         if (selectedLanguageCode != null) {
             setLanguage(ctx, selectedLanguageCode)
