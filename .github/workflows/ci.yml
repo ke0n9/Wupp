@@ -74,9 +74,8 @@ jobs:
         id: so-cache
         uses: actions/cache@v6
         with:
-          path: app/src/main/jniLibs/arm64-v8a/libwhatsbridge_rs.so
-          key: so-arm64-v8a-${{ runner.os }}-ndk27-${{ hashFiles('rustbridge/**') }}
-
+          path: app/src/main/jniLibs
+          key: so-32dan64-${{ runner.os }}-ndk27-${{ hashFiles('rustbridge/**') }}
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -85,7 +84,7 @@ jobs:
       - if: steps.so-cache.outputs.cache-hit != 'true'
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android
+           targets: aarch64-linux-android,armv7-linux-androideabi
 
       - if: steps.so-cache.outputs.cache-hit != 'true'
         uses: Swatinem/rust-cache@v2
