@@ -40,7 +40,7 @@ export CC_x86_64_linux_android="$NDK_BIN/x86_64-linux-android26-clang"
 export CXX_x86_64_linux_android="$NDK_BIN/x86_64-linux-android26-clang++"
 export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$NDK_BIN/x86_64-linux-android26-clang"
 
-ABIS="${WUPP_RUST_ABIS:-arm64-v8a}"
+ABIS="${WUPP_RUST_ABIS:-arm64-v8a armeabi-v7a}"
 TARGET_DIR="${CARGO_TARGET_DIR:-$SCRIPT_DIR/target}"
 
 for ABI in $ABIS; do
