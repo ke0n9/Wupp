@@ -10,7 +10,7 @@ on:
     - cron: "23 3 * * *"
 
 concurrency:
-    group: ci2-${{ github.head_ref || github.ref }}
+  group: ci2-${{ github.head_ref || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
