@@ -109,9 +109,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            if (hasLocalSigningKey) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+                        signingConfig = if (hasLocalSigningKey) signingConfigs.getByName("release")
+                else signingConfigs.getByName("debug")
         }
     }
 
